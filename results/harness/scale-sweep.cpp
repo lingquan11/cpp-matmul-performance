@@ -3,7 +3,9 @@
 // 构建（x64 Native Tools Command Prompt，仓库根目录；平时用 results\scripts\run-scale-sweep.bat）：
 //   cl /nologo /std:c++17 /O2 /EHsc /utf-8 results\harness\scale-sweep.cpp /Fe:build\scale-sweep-default.exe
 //   cl /nologo /std:c++17 /O2 /EHsc /utf-8 /arch:AVX2 results\harness\scale-sweep.cpp /Fe:build\scale-sweep-avx2.exe
-//   g++ -std=c++17 -O2 results/harness/scale-sweep.cpp -o scale-sweep    （CI 只编译、只测参数校验，不计时）
+//   g++ -std=c++17 -O2 -mavx2 results/harness/scale-sweep.cpp -o scale-sweep    （CI 只编译、只测参数校验，不计时）
+//   MSVC 不加 /arch:AVX2 也能编译 AVX2 intrinsic，所以 default 构建里的 ikj_avx2 照样跑 256 位指令；
+//   default 与 avx2 两个构建的差别只在编译器自己生成的代码（ikj、blocked 的自动向量化）。
 //
 // 用法：scale-sweep --n N --algo {ikj,blocked,ikj_avx2} [--block B] [--runs R] --out CSV
 //   --n      1..2048（large-matrix.hpp 的约定上限）
@@ -18,7 +20,7 @@
 // CSV：n,algorithm,build,block,sample,ms,gops,check。文件不存在先写表头，存在就追加。
 //   build：default = 没有 __AVX2__；avx2 = 编译器定义了 __AVX2__（MSVC /arch:AVX2 或 g++ -mavx2）。
 //   block：非分块算法写 0。gops = 2·n³ / 耗时（int 运算，不叫 GFLOPS）。
-// 退出码：0 成功；2 参数错误或未实现；3 校验失败；4 写文件失败。
+// 退出码：0 成功；2 参数错误；3 校验失败；4 写文件失败。
 
 #include "../src/large-matrix.hpp"
 
@@ -102,6 +104,8 @@ void reference_naive_ijk(const std::vector<int>& A, const std::vector<int>& B, s
 void run_kernel(const Options& opt, const std::vector<int>& A, const std::vector<int>& B, std::vector<int>& C) {
     if (opt.algo == "ikj") {
         matmul_ikj(A, B, C, opt.n);
+    } else if (opt.algo == "ikj_avx2") {
+        matmul_ikj_avx2(A, B, C, opt.n);
     } else {
         matmul_blocked(A, B, C, opt.n, opt.block);
     }
@@ -115,11 +119,6 @@ int main(int argc, char** argv) {
         usage();
         return 2;
     }
-    if (opt.algo == "ikj_avx2") {
-        std::cerr << "未实现: ikj_avx2 要等 C0-P02 的 matmul_ikj_avx2 写完再接上\n";
-        return 2;
-    }
-
     const int n = opt.n;
     const std::size_t total = static_cast<std::size_t>(n) * static_cast<std::size_t>(n);
     std::vector<int> A(total), B(total), C(total), ref(total);

@@ -6,6 +6,7 @@ rem   P核掩码：十六进制、不带 0x，用 Coreinfo 查一个 P 核。例
 rem 可用环境变量覆盖默认值（先 set 再运行）：
 rem   N_LIST=512 1024 2048   ALGOS=ikj blocked   BLOCK=64   BUILDS=default avx2   RUNS=5
 rem   build：default = /O2；avx2 = /O2 /arch:AVX2。两个 exe 编到 build\ 下（已被 .gitignore 忽略）。
+rem   C0-H04 的 SIMD 对照：set ALGOS=ikj ikj_avx2（ikj_avx2 是手写 intrinsic，两个 build 里跑的是同一段 256 位代码）。
 rem 计时规则（campaign.md）：只在零醛说"开始测量"后运行；接电源、Windows 电源模式"最佳性能"、关掉其他程序。
 rem 每个配置单独一个进程：start /b /wait /high /affinity 掩码。预热 1 次 + 正式 RUNS 次在 scale-sweep.exe 里完成。
 rem dry-run：只打印要跑的命令，不编译、不计时。
