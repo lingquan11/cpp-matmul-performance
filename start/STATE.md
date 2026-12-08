@@ -1,6 +1,6 @@
 # STATE（≤ 30 行；三个小节各自维护）
 
-- 更新：2026-11-25
+- 更新：2026-12-08
 - 战役：C0 cpp-matmul 收尾（截止 2026-12-06）→ [campaign.md](campaigns/c0-cpp-wrapup/campaign.md)
 
 ## 阅读（Muse 记录）
@@ -8,8 +8,9 @@
 - 下一步：读完对 Muse 说"读完 C0-R01"
 
 ## 编程（GPT 维护）
-- 当前编程任务：C0-P01 大矩阵版 ikj 与分块（等 H02 的预测提交后开始）→ [p01-large-matrix.md](campaigns/c0-cpp-wrapup/p01-large-matrix.md)
-- 上次停在哪：C0-T01 三区重构已通过；SIMD kernel 还没写
+- 当前编程任务：C0-P01 大矩阵版 ikj 与分块（进行中）→ [p01-large-matrix.md](campaigns/c0-cpp-wrapup/p01-large-matrix.md)
+- 上次停在哪：2026-12-08 写完 `results/src/large-matrix.hpp` 三个函数，MSVC 与 g++ 编译通过；正确性测试未写
+- 下一步：P01 第 2–4 步：溢出推导、`large-matrix-correctness.cpp`（含 n = 1000、b = 64）、错误注入
 - 卡点：—
 
 ## 动手（Muse 维护）
