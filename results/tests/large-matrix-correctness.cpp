@@ -115,6 +115,35 @@ int main() {
         }
     }
 
+
+    // AVX2 组（以 ikj 为标准校验 matmul_ikj_avx2）
+    const std::vector<int> avx2_cases = {
+        5,     // n < 8：纯尾段，主段不执行
+        39,    // 8*4 + 7：尾段 7 个元素
+        64,    // 8*8：刚好 8 的倍数，无尾段
+        1001,  // 8*125 + 1：大尺寸，尾段仅 1 个元素
+    };
+
+    std::vector<int> C_avx2;
+
+    for (int n : avx2_cases) {
+        const std::size_t total = static_cast<std::size_t>(n) * static_cast<std::size_t>(n);
+        A.resize(total);
+        B.resize(total);
+        C_ikj.resize(total);
+        C_avx2.resize(total);
+
+        fill_inputs(A, B, n);
+        matmul_ikj(A, B, C_ikj, n);
+        matmul_ikj_avx2(A, B, C_avx2, n);
+
+        if (check_equal(C_ikj, C_avx2, n, "avx2: ikj_avx2 vs ikj")) {
+            std::cout << "PASS [avx2: ikj_avx2 vs ikj] n=" << n << "\n";
+        } else {
+            ++failed_count;
+        }
+    }
+
     std::cout << "Summary: failed=" << failed_count << "\n";
     return failed_count == 0 ? 0 : 1;
 }
