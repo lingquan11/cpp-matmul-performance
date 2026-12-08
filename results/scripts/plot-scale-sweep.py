@@ -21,6 +21,7 @@ from pathlib import Path
 
 OK_CHECKS = {"pass-vs-naive", "pass-vs-ikj", "self"}
 FIELDS = ["n", "algorithm", "build", "block", "sample", "ms", "gops", "check"]
+CJK_FONTS = ("Microsoft YaHei", "SimHei", "DengXian", "Noto Sans CJK SC", "Source Han Sans SC", "WenQuanYi Micro Hei")
 
 
 def load(path: Path) -> dict[tuple[str, str, int, int], list[float]]:
@@ -77,6 +78,15 @@ def main() -> None:
 
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    from matplotlib import font_manager
+
+    # 默认字体 DejaVu 没有中文字形；按官方文档的做法把系统里的中文字体排在 font.family 最前面，sans-serif 兜底
+    available = set(font_manager.fontManager.get_font_names())
+    cjk = [name for name in CJK_FONTS if name in available]
+    if cjk:
+        matplotlib.rcParams["font.family"] = [cjk[0], "sans-serif"]
+    else:
+        print(f"警告：没找到中文字体（{', '.join(CJK_FONTS)}），图中中文会缺字", file=sys.stderr)
 
     series: dict[str, list[tuple[int, float]]] = defaultdict(list)
     for r in rows:
