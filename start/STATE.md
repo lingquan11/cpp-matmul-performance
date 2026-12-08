@@ -8,9 +8,9 @@
 - 下一步：读完对 Muse 说"读完 C0-R01"
 
 ## 编程（GPT 维护）
-- 当前编程任务：C0-P01 大矩阵版 ikj 与分块（进行中）→ [p01-large-matrix.md](campaigns/c0-cpp-wrapup/p01-large-matrix.md)
-- 上次停在哪：2026-12-08 写完 `results/src/large-matrix.hpp` 三个函数，MSVC 与 g++ 编译通过；正确性测试未写
-- 下一步：P01 第 2–4 步：溢出推导、`large-matrix-correctness.cpp`（含 n = 1000、b = 64）、错误注入
+- 当前编程任务：无。C0 编程栏 P01、P02 均已通过（2026-12-08，CI 绿）
+- 上次停在哪：2026-12-08 P02 手写 AVX2 版 ikj 测试通过；计时框架已接上 `--algo ikj_avx2`，供 C0-H04 测量
+- 下一步：C0 没有剩余编程任务；下一个编程任务是 C1-P01（AI-Infra-Learning 仓库）
 - 卡点：—
 
 ## 动手（Muse 维护）

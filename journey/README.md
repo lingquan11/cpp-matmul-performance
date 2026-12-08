@@ -13,6 +13,8 @@
 | 2026-11-23 | 仓库重构为 start / journey / results 三区，开始收尾战役 C0 | [日志](hands-on-log.md) |
 | 2026-11-25 | C0-T01 通过，首页补上当前位置与下一步的入口 | [验收](https://github.com/lingquan11/cpp-matmul-performance/actions/runs/45610239444) |
 | 2026-11-25 | 改为三栏学习：阅读长文 / 编程（GPT）/ 动手（Muse）；删除未用脚手架，旧归档移到 tag | [战役 C0](../start/campaigns/c0-cpp-wrapup/campaign.md) |
+| 2026-12-08 | C0-P01 通过：ikj 与分块改成 n ≤ 2048 的 vector 版，正确性测试含 n = 1000、b = 64 | [验收](https://github.com/lingquan11/cpp-matmul-performance/actions/runs/48114821452) |
+| 2026-12-08 | C0-P02 通过：手写 AVX2 版 ikj（8 路 int32 + 标量尾部），n = 1001 测试通过 | [验收](https://github.com/lingquan11/cpp-matmul-performance/actions/runs/48114821452) |
 
 - 日志：[编程](coding-log.md)（GPT）· [动手与阅读](hands-on-log.md)（Muse）
 - 笔记（按主题）：[notes/](notes/)
