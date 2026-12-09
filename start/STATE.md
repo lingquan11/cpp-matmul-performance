@@ -14,6 +14,6 @@
 - 卡点：—
 
 ## 动手（Muse 维护）
-- 当前动手任务：C0-H02 硬件事实 + 我的纸面预测（读完 R01 后）→ [h02-hw-facts-and-prediction.md](campaigns/c0-cpp-wrapup/h02-hw-facts-and-prediction.md)
+- 当前动手任务：C0-H04 向量化报告与 SIMD 测量（进行中：报告、汇编、测量数据已入库，待我写 README 解读）→ [h04-simd.md](campaigns/c0-cpp-wrapup/h04-simd.md)
 - 环境：Windows，Core Ultra 7 255HX；L1D 48/32 KB、L2 3/4 MB、L3 30 MB（Coreinfo 实测）；VS 2026，MSVC 19.51（编译须加 `/utf-8`）；Python 3.13.5 + matplotlib（详见 `results/hw/environment.md`）
 - 待解决：n ≤ 256 时分块为什么比 ikj 慢（H02 预测，H03 验证）；MSVC `/O2` 有没有自动向量化 ikj（H04）
