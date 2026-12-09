@@ -4,8 +4,8 @@
 - 战役：C0 cpp-matmul 收尾（截止 2026-12-06）→ [campaign.md](campaigns/c0-cpp-wrapup/campaign.md)
 
 ## 阅读（Muse 记录）
-- 当前阅读：C0-R01 Algorithmica 第 8 章 External Memory（主教材全程只用这一本）
-- 下一步：读完对 Muse 说"读完 C0-R01"
+- 当前阅读：无。C0-R03 SIMD Parallelism 已读完（2026-12-08）；本轮 SIMD 收尾计划里 R01、R02、R04 暂不读（主教材全程只用 Algorithmica）
+- 下一步：按推荐顺序，下一篇未读是 C0-R01 External Memory；开始读时对 Muse 说"在读 C0-R01"
 
 ## 编程（GPT 维护）
 - 当前编程任务：无。C0 编程栏 P01、P02 均已通过（2026-12-08，CI 绿）
