@@ -30,7 +30,7 @@
 | C0-H01 | 环境：Coreinfo、MSVC 命令行、Python + matplotlib | 0.5h | `coreinfo64 -c -l` 有输出；`cl` 能编译 `results/src/blocking.cpp`（须加 `/utf-8`）；作图脚本能运行；记录见 `results/hw/environment.md` | — | 完成 |
 | C0-H02 | 硬件事实 + 我的纸面预测 | 1.5h | 见 [h02-hw-facts-and-prediction.md](h02-hw-facts-and-prediction.md) | C0-R01、R02 | 未开始 |
 | C0-H03 | 规模扫描测量：n = 256 → 2048 | 2h | 见 [h03-scale-sweep.md](h03-scale-sweep.md) | C0-R02 | 未开始 |
-| C0-H04 | 向量化报告与 SIMD 测量 | 1.5h | 见 [h04-simd.md](h04-simd.md) | C0-R03 | 进行中 |
+| C0-H04 | 向量化报告与 SIMD 测量 | 1.5h | 见 [h04-simd.md](h04-simd.md) | C0-R03 | 完成 |
 | C0-H05 | 总结与 v1.0 | 3h | 见 [h05-summary-release.md](h05-summary-release.md) | — | 未开始 |
 
 ## 支线（现成实践课程，选做，不计入进度；做完对 Muse 说"做完 <ID>"；状态：未开始 / 完成）
