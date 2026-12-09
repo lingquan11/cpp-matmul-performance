@@ -1,0 +1,21 @@
+large-matrix.cpp
+
+--- 正在分析函数: __int64 __cdecl `anonymous namespace'::checksum(class std::vector<int,class std::allocator<int> > const & __ptr64)
+C:\Users\LEGION\Desktop\本科\课内学习\code\cpp-matmul-performance\results\src\large-matrix.cpp(17) : info C5002: 由于“1102”，循环未向量化
+
+--- 正在分析函数: void __cdecl fill_inputs(class std::vector<int,class std::allocator<int> > & __ptr64,class std::vector<int,class std::allocator<int> > & __ptr64,int)
+C:\Users\LEGION\Desktop\本科\课内学习\code\cpp-matmul-performance\results\src\large-matrix.hpp(13) : info C5001: 循环已向量化
+C:\Users\LEGION\Desktop\本科\课内学习\code\cpp-matmul-performance\results\src\large-matrix.hpp(9) : info C5002: 由于“1106”，循环未向量化
+
+--- 正在分析函数: void __cdecl matmul_ikj(class std::vector<int,class std::allocator<int> > const & __ptr64,class std::vector<int,class std::allocator<int> > const & __ptr64,class std::vector<int,class std::allocator<int> > & __ptr64,int)
+C:\Users\LEGION\Desktop\本科\课内学习\code\cpp-matmul-performance\results\src\large-matrix.hpp(32) : info C5001: 循环已向量化
+C:\Users\LEGION\Desktop\本科\课内学习\code\cpp-matmul-performance\results\src\large-matrix.hpp(28) : info C5002: 由于“1106”，循环未向量化
+C:\Users\LEGION\Desktop\本科\课内学习\code\cpp-matmul-performance\results\src\large-matrix.hpp(24) : info C5002: 由于“1106”，循环未向量化
+
+--- 正在分析函数: void __cdecl matmul_blocked(class std::vector<int,class std::allocator<int> > const & __ptr64,class std::vector<int,class std::allocator<int> > const & __ptr64,class std::vector<int,class std::allocator<int> > & __ptr64,int,int)
+C:\Users\LEGION\Desktop\本科\课内学习\code\cpp-matmul-performance\results\src\large-matrix.hpp(51) : info C5002: 由于“502”，循环未向量化
+C:\Users\LEGION\Desktop\本科\课内学习\code\cpp-matmul-performance\results\src\large-matrix.hpp(49) : info C5002: 由于“502”，循环未向量化
+C:\Users\LEGION\Desktop\本科\课内学习\code\cpp-matmul-performance\results\src\large-matrix.hpp(47) : info C5002: 由于“502”，循环未向量化
+C:\Users\LEGION\Desktop\本科\课内学习\code\cpp-matmul-performance\results\src\large-matrix.hpp(62) : info C5001: 循环已向量化
+C:\Users\LEGION\Desktop\本科\课内学习\code\cpp-matmul-performance\results\src\large-matrix.hpp(58) : info C5002: 由于“1106”，循环未向量化
+C:\Users\LEGION\Desktop\本科\课内学习\code\cpp-matmul-performance\results\src\large-matrix.hpp(54) : info C5002: 由于“1106”，循环未向量化

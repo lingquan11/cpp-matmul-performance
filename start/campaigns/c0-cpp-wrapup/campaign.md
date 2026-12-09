@@ -15,14 +15,14 @@
 |---|---|---|---:|---|---|
 | C0-R01 | Algorithmica 第 8 章 [External Memory](https://en.algorithmica.org/hpc/external-memory/) | [Memory Hierarchy](https://en.algorithmica.org/hpc/external-memory/hierarchy/)、[External Memory Model](https://en.algorithmica.org/hpc/external-memory/model/)、[Cache-Oblivious Algorithms](https://en.algorithmica.org/hpc/external-memory/oblivious/)、[Spatial and Temporal Locality](https://en.algorithmica.org/hpc/external-memory/locality/) | 1.5h | 为什么用"读写了多少个缓存块"而不是运算次数来衡量？矩阵乘法的 cache-oblivious 递归和手写分块是什么关系？空间局部性、时间局部性分别对应 ikj 中的哪个访问？ | 未读 |
 | C0-R02 | Algorithmica 第 9 章 [RAM & CPU Caches](https://en.algorithmica.org/hpc/cpu-cache/) | [Memory Bandwidth](https://en.algorithmica.org/hpc/cpu-cache/bandwidth/)、[Memory Latency](https://en.algorithmica.org/hpc/cpu-cache/latency/)、[Cache Lines](https://en.algorithmica.org/hpc/cpu-cache/cache-lines/)、[Prefetching](https://en.algorithmica.org/hpc/cpu-cache/prefetching/)、[Cache Associativity](https://en.algorithmica.org/hpc/cpu-cache/associativity/) | 1.5h | 带宽受限和延迟受限怎样区分？为什么步长是 2 的幂时可能突然变慢？硬件预取对 ikj 的内层循环意味着什么？ | 未读 |
-| C0-R03 | Algorithmica 第 10 章 [SIMD Parallelism](https://en.algorithmica.org/hpc/simd/) | 章首、[Intrinsics and Vector Types](https://en.algorithmica.org/hpc/simd/intrinsics/)、[Moving Data](https://en.algorithmica.org/hpc/simd/moving/)、[Auto-Vectorization and SPMD](https://en.algorithmica.org/hpc/simd/auto-vectorization/) | 1h | 一条 AVX2 指令一次处理几个 int32？未对齐加载有什么代价？编译器在什么条件下才会自动向量化？ | 未读 |
+| C0-R03 | Algorithmica 第 10 章 [SIMD Parallelism](https://en.algorithmica.org/hpc/simd/) | 章首、[Intrinsics and Vector Types](https://en.algorithmica.org/hpc/simd/intrinsics/)、[Moving Data](https://en.algorithmica.org/hpc/simd/moving/)、[Auto-Vectorization and SPMD](https://en.algorithmica.org/hpc/simd/auto-vectorization/) | 1h | 一条 AVX2 指令一次处理几个 int32？未对齐加载有什么代价？编译器在什么条件下才会自动向量化？ | 读完 |
 | C0-R04 | Algorithmica 第 11 章 [Matrix Multiplication](https://en.algorithmica.org/hpc/algorithms/matmul/) | 全文 | 1h | 转置、向量化、寄存器复用的微内核、分块各解决了什么瓶颈？这能不能解释我的分块没有变快？ | 未读 |
 
 ## 编程（GPT 带写，只看机器验收；状态：未开始 / 进行中 / 通过）
 | ID | 任务 | 计划用时 | 验收要点（展开任务卡时不得弱于此） | 先读 | 依赖动手 | 状态 |
 |---|---|---:|---|---|---|---|
-| C0-P01 | 大矩阵版 ikj 与分块 | 2.5h | 见 [p01-large-matrix.md](p01-large-matrix.md) | C0-R01 | C0-H01 | 未开始 |
-| C0-P02 | 手写 AVX2 版 ikj | 2.5h | 见 [p02-avx2.md](p02-avx2.md) | C0-R03、R04 | C0-H01 | 未开始 |
+| C0-P01 | 大矩阵版 ikj 与分块 | 2.5h | 见 [p01-large-matrix.md](p01-large-matrix.md) | C0-R01 | C0-H01 | 通过 |
+| C0-P02 | 手写 AVX2 版 ikj | 2.5h | 见 [p02-avx2.md](p02-avx2.md) | C0-R03、R04 | C0-H01 | 通过 |
 
 ## 动手（Muse 负责，只看机器验收；状态：未开始 / 进行中 / 完成）
 | ID | 任务 | 计划用时 | 验收要点 | 先读 | 状态 |
@@ -30,7 +30,7 @@
 | C0-H01 | 环境：Coreinfo、MSVC 命令行、Python + matplotlib | 0.5h | `coreinfo64 -c -l` 有输出；`cl` 能编译 `results/src/blocking.cpp`（须加 `/utf-8`）；作图脚本能运行；记录见 `results/hw/environment.md` | — | 完成 |
 | C0-H02 | 硬件事实 + 我的纸面预测 | 1.5h | 见 [h02-hw-facts-and-prediction.md](h02-hw-facts-and-prediction.md) | C0-R01、R02 | 未开始 |
 | C0-H03 | 规模扫描测量：n = 256 → 2048 | 2h | 见 [h03-scale-sweep.md](h03-scale-sweep.md) | C0-R02 | 未开始 |
-| C0-H04 | 向量化报告与 SIMD 测量 | 1.5h | 见 [h04-simd.md](h04-simd.md) | C0-R03 | 未开始 |
+| C0-H04 | 向量化报告与 SIMD 测量 | 1.5h | 见 [h04-simd.md](h04-simd.md) | C0-R03 | 完成 |
 | C0-H05 | 总结与 v1.0 | 3h | 见 [h05-summary-release.md](h05-summary-release.md) | — | 未开始 |
 
 ## 支线（现成实践课程，选做，不计入进度；做完对 Muse 说"做完 <ID>"；状态：未开始 / 完成）

@@ -18,13 +18,13 @@ Matrix multiplication in C++: loop order, blocking and SIMD, measured on a lapto
 <!-- progress:start -->
 ```
 当前战役 C0 cpp-matmul 收尾 v1.0 · 截止 2026-12-06
-  阅读 ░░░░░░░░░░░░░░░░░░░░   0%  0/4 项完成 · 已用 0h / 计划 5h
-  编程 ░░░░░░░░░░░░░░░░░░░░   0%  0/2 项完成 · 已用 0h / 计划 5h
-  动手 █░░░░░░░░░░░░░░░░░░░   6%  1/5 项完成 · 已用 0.5h / 计划 8.5h
-当前阅读 C0-R01 Algorithmica 第 8 章 External Memory（主教材全程只用这一本）
-当前编程任务 C0-P01 大矩阵版 ikj 与分块（等 H02 的预测提交后开始）
-当前动手任务 C0-H02 硬件事实 + 我的纸面预测（读完 R01 后）
-最近学习 2026-11-25
+  阅读 ████░░░░░░░░░░░░░░░░  20%  1/4 项完成 · 已用 4h / 计划 5h
+  编程 ████████████████████ 100%  2/2 项完成 · 已用 3h / 计划 5h
+  动手 █████░░░░░░░░░░░░░░░  24%  2/5 项完成 · 已用 2.7h / 计划 8.5h
+当前阅读 无。C0-R03 SIMD Parallelism 已读完（2026-12-08）；本轮 SIMD 收尾计划里 R01、R02、R04 暂不读（主教材全程只用 Algorithmica）
+当前编程任务 无。C0 编程栏 P01、P02 均已通过（2026-12-08，CI 绿）
+当前动手任务 无。C0-H04 已完成（2026-12-08，结果在 `results/experiments/05-simd/`）；本轮 SIMD 收尾计划里 H02、H03、H05 暂不做
+最近学习 2026-12-08
 ```
 <!-- progress:end -->
 
@@ -35,4 +35,5 @@ Matrix multiplication in C++: loop order, blocking and SIMD, measured on a lapto
 | 01 | 循环顺序 ijk vs ikj | `ikj` 快 6.85–9.38 倍（n = 64–256，中位数） | [experiments/01-loop-order](results/experiments/01-loop-order/) |
 | 02 | 分块 b = 16 / 32 / 64 | n = 128、256 时分块比 `ikj` 慢 11–60%；n = 64、b = 64 基本持平 | [experiments/02-blocking](results/experiments/02-blocking/) |
 | 03 | 编译选项 /O2 vs /Od | `/O2` 下分块仍慢于 `ikj`；`/Od` 下 n = 256 的 `ikj` 从约 1.3 ms 变为 22.8–24.8 ms | [experiments/03-compiler-flags](results/experiments/03-compiler-flags/) |
+| 05 | SIMD：ikj `/O2`、`/O2 /arch:AVX2` 与手写 AVX2（n = 512–2048） | 手写版 ÷ `/O2` 版实测为 1.20x（512）、1.18x（1024）、1.12x（2048），远低于 8 倍，且三档均慢于编译器自动向量化的 `ikj (/O2 /arch:AVX2)` | [experiments/05-simd](results/experiments/05-simd/) |
 <!-- results:end -->

@@ -1,0 +1,10 @@
+algorithm,build,block,n,samples,median_ms,gops
+ikj,avx2,0,512,5,6.263,42.861
+ikj,avx2,0,1024,5,81.711,26.281
+ikj,avx2,0,2048,5,1495.190,11.490
+ikj,default,0,512,5,9.603,27.953
+ikj,default,0,1024,5,103.430,20.763
+ikj,default,0,2048,5,2110.949,8.138
+ikj_avx2,avx2,0,512,5,8.024,33.454
+ikj_avx2,avx2,0,1024,5,87.695,24.488
+ikj_avx2,avx2,0,2048,5,1886.271,9.108
