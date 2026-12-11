@@ -1,5 +1,7 @@
 [English](#english) | [中文](#中文)
 
+![C++](https://img.shields.io/badge/C++-111111?style=flat-square) ![License: MIT](https://img.shields.io/badge/License:_MIT-555555?style=flat-square)
+
 ---
 
 ## English
@@ -35,6 +37,10 @@ Learning memory access and locality through C++ matrix multiplication: 6 chapter
 <!-- progress:end -->
 
 ## Learning Outcomes
+
+![Loop order: ikj vs ijk](results/experiments/01-loop-order/speedup-overview.svg)
+
+*Loop order alone — median of 5 runs per configuration (data: [loop-order.csv](results/experiments/01-loop-order/data/loop-order.csv)).*
 <!-- results:start -->
 | # | What I did | Conclusion | Directory |
 |---|---|---|---|
@@ -79,6 +85,10 @@ Learning memory access and locality through C++ matrix multiplication: 6 chapter
 <!-- progress:end -->
 
 ## 学习成果
+
+![循环顺序：ikj 与 ijk](results/experiments/01-loop-order/speedup-overview.svg)
+
+*只换循环顺序——每种配置 5 次取中位数（数据：[loop-order.csv](results/experiments/01-loop-order/data/loop-order.csv)）。*
 <!-- results:start -->
 | # | 做了什么 | 结论 | 目录 |
 |---|---|---|---|
