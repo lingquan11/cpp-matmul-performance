@@ -25,14 +25,14 @@ Learning memory access and locality through C++ matrix multiplication: 6 chapter
 ## Learning Progress
 <!-- progress:start -->
 ```
-当前战役 C0 cpp-matmul 收尾 v1.0 · 截止 2026-12-06
-  阅读 ████░░░░░░░░░░░░░░░░  20%  1/4 项完成 · 已用 4h / 计划 5h
-  编程 ████████████████████ 100%  2/2 项完成 · 已用 3h / 计划 5h
-  动手 █████░░░░░░░░░░░░░░░  24%  2/5 项完成 · 已用 2.7h / 计划 8.5h
-当前阅读 无。C0-R03 SIMD Parallelism 已读完（2026-12-08）；本轮 SIMD 收尾计划里 R01、R02、R04 暂不读（主教材全程只用 Algorithmica）
-当前编程任务 无。C0 编程栏 P01、P02 均已通过（2026-12-08，CI 绿）
-当前动手任务 无。C0-H04 已完成（2026-12-08，结果在 `results/experiments/05-simd/`）；本轮 SIMD 收尾计划里 H02、H03、H05 暂不做
-最近学习 2026-12-08
+Current Campaign C0 cpp-matmul wrap-up v1.0 · deadline 2026-12-06
+  Reading ████░░░░░░░░░░░░░░░░  20%  1/4 items done · used 4h / planned 5h
+  Coding ████████████████████ 100%  2/2 items done · used 3h / planned 5h
+  Hands-on █████░░░░░░░░░░░░░░░  24%  2/5 items done · used 2.7h / planned 8.5h
+Current Reading None. C0-R03 SIMD Parallelism finished (2026-12-08); in this SIMD wrap-up round, R01, R02 and R04 are skipped (Algorithmica is the main textbook throughout).
+Current Coding Task None. Both C0 coding tasks P01 and P02 passed (2026-12-08, CI green).
+Current Hands-on Task None. C0-H04 completed (2026-12-08, results in `results/experiments/05-simd/`); in this SIMD wrap-up round, H02, H03 and H05 are skipped.
+Last Studied 2026-12-08
 ```
 <!-- progress:end -->
 

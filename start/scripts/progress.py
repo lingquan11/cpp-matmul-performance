@@ -10,6 +10,8 @@
               + start/ROADMAP.md 的战役表（状态列）
     成果表  ← results/README.md 中 <!-- results:start --> 与 <!-- results:end --> 之间的表格
 README.md 中对应的块只由本脚本写入，不要手动修改。
+双语 README（有 "## 中文" 分界）中，英文半区的 progress 块写英文、中文半区写中文；
+英文半区的 results 块是人工译文，脚本不覆盖（成果源表只回写中文半区）。
 """
 from __future__ import annotations
 
@@ -137,45 +139,131 @@ def roadmap_campaigns() -> list[tuple[str, str]]:
     return []
 
 
-def current_task_lines() -> list[str]:
+# ---- 英文半区渲染：标签固定译法，动态文本（战役名、当前任务）先查整句表，再走片段规则 ----
+EN_EXACT = {
+    "cpp-matmul 收尾 v1.0": "cpp-matmul wrap-up v1.0",
+    "数字逻辑与 Verilog": "Digital Logic and Verilog",
+    "CUDA SGEMM 阶梯优化": "CUDA SGEMM Ladder Optimization",
+    "无。C0-R03 SIMD Parallelism 已读完（2026-12-08）；本轮 SIMD 收尾计划里 R01、R02、R04 暂不读（主教材全程只用 Algorithmica）":
+        "None. C0-R03 SIMD Parallelism finished (2026-12-08); in this SIMD wrap-up round, R01, R02 and R04 are skipped (Algorithmica is the main textbook throughout).",
+    "无。C0 编程栏 P01、P02 均已通过（2026-12-08，CI 绿）":
+        "None. Both C0 coding tasks P01 and P02 passed (2026-12-08, CI green).",
+    "无。C0-H04 已完成（2026-12-08，结果在 `results/experiments/05-simd/`）；本轮 SIMD 收尾计划里 H02、H03、H05 暂不做":
+        "None. C0-H04 completed (2026-12-08, results in `results/experiments/05-simd/`); in this SIMD wrap-up round, H02, H03 and H05 are skipped.",
+    "I1-R01 Harris & Harris 第 1 章（可以提前读）":
+        "I1-R01 Harris & Harris Chapter 1 (can be read ahead)",
+    "I1-P01 第一个自检模块 mux2（依赖 I1-H01、H02，寒假开始）":
+        "I1-P01 first self-check module mux2 (depends on I1-H01, H02; starts in winter break)",
+    "I1-H01 OSS CAD Suite + cocotb（可以提前做）":
+        "I1-H01 OSS CAD Suite + cocotb (can be done ahead)",
+    "C1-R01 AIInfraGuide GPU 基础知识（可以现在就开始读）":
+        "C1-R01 AIInfraGuide GPU fundamentals (can start now)",
+    "C1-P01 第一个 CUDA 程序（依赖 C1-H01）":
+        "C1-P01 first CUDA program (depends on C1-H01)",
+    "C1-H01 WSL2 + CUDA + ncu（可以提前做）":
+        "C1-H01 WSL2 + CUDA + ncu (can be done ahead)",
+}
+EN_SUBS = [
+    (r"第\s*(\d+)\s*章", r"Chapter \1"),
+    ("（可以提前读）", " (can be read ahead)"),
+    ("（可以提前做）", " (can be done ahead)"),
+    ("（可以现在就开始读）", " (can start now)"),
+    ("第一个", "first "),
+    ("自检模块", "self-check module"),
+    ("基础知识", "fundamentals"),
+    ("寒假开始", "starts in winter break"),
+    ("无。", "None. "),
+    ("已读完", "finished"),
+    ("已完成", "completed"),
+    ("暂不读", "skipped for now"),
+    ("暂不做", "skipped for now"),
+    ("收尾", "wrap-up"),
+    ("阶梯优化", "ladder optimization"),
+    ("数字逻辑与 ", "Digital Logic and "),
+    ("（依赖 ", " (depends on "),
+    ("（", " ("),
+    ("）", ")"),
+    ("、", ", "),
+    ("，", ", "),
+    ("；", "; "),
+]
+LANE_EN = {"阅读": "Reading", "编程": "Coding", "动手": "Hands-on", "理论线": "Theory", "实践线": "Practice"}
+TASK_LABEL_EN = {"阅读": "Reading", "编程任务": "Coding Task", "动手任务": "Hands-on Task",
+                 "理论任务": "Theory Task", "实践任务": "Practice Task", "任务": "Task"}
+
+
+def tr(text: str) -> str:
+    """动态中文文本的英文渲染：整句表优先，未命中走片段规则（新句子按需往整句表加）。"""
+    if text in EN_EXACT:
+        return EN_EXACT[text]
+    out = text
+    for pat, rep in EN_SUBS:
+        out = re.sub(pat, rep, out)
+    return out
+
+
+def current_task_lines(lang: str = "zh") -> list[str]:
     found = re.findall(r"^- 当前(阅读|编程任务|动手任务|理论任务|实践任务|任务)：(.+)$", read("start/STATE.md"), re.M)
+    if lang == "en":
+        return [f"Current {TASK_LABEL_EN[label]} " + tr(re.sub(r"\s*→.*$", "", text).strip())
+                for label, text in found] or ["Current Task not set"]
     return [f"当前{label} " + re.sub(r"\s*→.*$", "", text).strip() for label, text in found] or ["当前任务 未设"]
 
 
-def last_log_date() -> str:
+def last_log_date(lang: str = "zh") -> str:
     dates = re.findall(r"^(\d{4}-\d{2}-\d{2}) \|", "\n".join(log_lines()), re.M)
-    return max(dates) if dates else "无"
+    if dates:
+        return max(dates)
+    return "None" if lang == "en" else "无"
 
 
-def progress_block() -> str:
+def progress_block(lang: str = "zh") -> str:
+    en = lang == "en"
     c = campaign_info(current_campaign())
     plan = sum(h for _, h, _ in c["tasks"])
     done = sum(h for _, h, s in c["tasks"] if s in FINISHED)
     passed = sum(1 for *_, s in c["tasks"] if s in FINISHED)
     frac = done / plan if plan else 0.0
     fmt = lambda x: f"{round(x, 1):g}"  # 用时显示一位小数
+    cname = tr(c["name"]) if en else c["name"]
     if len(c["lanes"]) == 1:
-        lines = [
-            f"当前战役 {c['id']} {c['name']}",
-            f"  {bar(frac)} {frac:4.0%}  {passed}/{len(c['tasks'])} 个必做任务通过 · 已用 {fmt(used_hours(c['id']))}h / 计划 {fmt(plan)}h · 截止 {c['deadline']}",
-        ]
+        if en:
+            lines = [
+                f"Current Campaign {c['id']} {cname}",
+                f"  {bar(frac)} {frac:4.0%}  {passed}/{len(c['tasks'])} required tasks passed · used {fmt(used_hours(c['id']))}h / planned {fmt(plan)}h · deadline {c['deadline']}",
+            ]
+        else:
+            lines = [
+                f"当前战役 {c['id']} {c['name']}",
+                f"  {bar(frac)} {frac:4.0%}  {passed}/{len(c['tasks'])} 个必做任务通过 · 已用 {fmt(used_hours(c['id']))}h / 计划 {fmt(plan)}h · 截止 {c['deadline']}",
+            ]
     else:
-        lines = [f"当前战役 {c['id']} {c['name']} · 截止 {c['deadline']}"]
+        lines = [f"Current Campaign {c['id']} {cname} · deadline {c['deadline']}"] if en else [f"当前战役 {c['id']} {c['name']} · 截止 {c['deadline']}"]
         for name, rows in c["lanes"]:
             lp = sum(h for _, h, _ in rows)
             lf = sum(h for _, h, s in rows if s in FINISHED) / lp if lp else 0.0
             ln = sum(1 for *_, s in rows if s in FINISHED)
-            lines.append(f"  {name} {bar(lf)} {lf:4.0%}  {ln}/{len(rows)} 项完成 · 已用 {fmt(used_hours(c['id'], dict(LANES + [('理论线', 'T'), ('实践线', 'P')]).get(name, 'learn')))}h / 计划 {fmt(lp)}h")
+            used = fmt(used_hours(c['id'], dict(LANES + [('理论线', 'T'), ('实践线', 'P')]).get(name, 'learn')))
+            if en:
+                lines.append(f"  {LANE_EN.get(name, name)} {bar(lf)} {lf:4.0%}  {ln}/{len(rows)} items done · used {used}h / planned {fmt(lp)}h")
+            else:
+                lines.append(f"  {name} {bar(lf)} {lf:4.0%}  {ln}/{len(rows)} 项完成 · 已用 {used}h / 计划 {fmt(lp)}h")
     route = roadmap_campaigns()
     if len(route) > 1:
         finished = sum(1 for _, s in route if s == DONE)
         cur = next((s for cid, s in route if cid == c["id"]), "")
         rfrac = (finished + (frac if cur == ACTIVE else 0)) / len(route)
-        lines += [f"整条路线 {route[0][0]} → {route[-1][0]}", f"  {bar(rfrac)} {rfrac:4.0%}  {finished}/{len(route)} 个战役完成"]
+        if en:
+            lines += [f"Full Route {route[0][0]} → {route[-1][0]}", f"  {bar(rfrac)} {rfrac:4.0%}  {finished}/{len(route)} campaigns done"]
+        else:
+            lines += [f"整条路线 {route[0][0]} → {route[-1][0]}", f"  {bar(rfrac)} {rfrac:4.0%}  {finished}/{len(route)} 个战役完成"]
     if c["env"]:
         ready = sum(1 for _, s in c["env"] if s == READY)
-        lines += [f"环境准备 {ready}/{len(c['env'])} 就绪（与 Muse 协作，不计入学习进度）· 已用 {fmt(used_hours(c['id'], 'env'))}h"]
-    lines += current_task_lines() + [f"最近学习 {last_log_date()}"]
+        if en:
+            lines += [f"Environment Setup {ready}/{len(c['env'])} ready (set up with Muse; not counted as learning progress) · used {fmt(used_hours(c['id'], 'env'))}h"]
+        else:
+            lines += [f"环境准备 {ready}/{len(c['env'])} 就绪（与 Muse 协作，不计入学习进度）· 已用 {fmt(used_hours(c['id'], 'env'))}h"]
+    lines += current_task_lines(lang) + [f"Last Studied {last_log_date(lang)}" if en else f"最近学习 {last_log_date()}"]
     return "```\n" + "\n".join(lines) + "\n```"
 
 
@@ -195,13 +283,23 @@ def results_block() -> str:
     return re.sub(r"\]\(([^)\s]+)\)", relink, m.group(1).strip())
 
 
+def replace_block(text: str, name: str, block: str) -> str:
+    pattern = re.compile(rf"(<!-- {name}:start -->\n)(?:.*?\n)?(<!-- {name}:end -->)", re.S)
+    if not pattern.search(text):
+        sys.exit(f"README.md 缺少 <!-- {name}:start --> / <!-- {name}:end --> 标记")
+    return pattern.sub(lambda m: m.group(1) + block + "\n" + m.group(2), text)
+
+
 def render_readme() -> str:
     text = read("README.md")
-    for name, block in (("progress", progress_block()), ("results", results_block())):
-        pattern = re.compile(rf"(<!-- {name}:start -->\n)(?:.*?\n)?(<!-- {name}:end -->)", re.S)
-        if not pattern.search(text):
-            sys.exit(f"README.md 缺少 <!-- {name}:start --> / <!-- {name}:end --> 标记")
-        text = pattern.sub(lambda m: m.group(1) + block + "\n" + m.group(2), text)
+    head, sep, tail = text.partition("\n## 中文")
+    if sep:  # 双语 README：英文半区 progress 写英文、results 保留人工译文；中文半区照常回写
+        head = replace_block(head, "progress", progress_block("en"))
+        tail = replace_block(tail, "progress", progress_block("zh"))
+        tail = replace_block(tail, "results", results_block())
+        return head + sep + tail
+    text = replace_block(text, "progress", progress_block("zh"))
+    text = replace_block(text, "results", results_block())
     return text
 
 

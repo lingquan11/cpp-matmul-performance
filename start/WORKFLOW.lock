@@ -1,10 +1,10 @@
-# learning-workflow 89e7d9d：由 sync.py 生成，不要手动修改
+# learning-workflow 6f75608：由 sync.py 生成，不要手动修改
 0166804f587e03ba896782c43f2482ea9c17e84191268841396bd2255a41642d  AGENTS.md
 3e27a87555d362cc6e75ab6be5a563b4924678ac35a34166073f6db7113658ca  start/RULES.md
 cb39d6cc4d1ddda194eca6a459b05f46a9a9f8cc41ff34ddd096ae2639cfb054  start/prompts/coding-archiver.md
 aee076b921efad92ba17926e871a652d850801f9f88d253b5ab79a1fcbb9b996  start/prompts/coding-tutor.md
 9f24ce5e930878495db9fdf86b3b4d93406f8a36af9aa7a7d4e0d0d687da4edf  start/prompts/hands-on.md
-c003a80334674f13f0b7ffa5b7942c586e415ae568bdad68824d1559d206f51d  start/scripts/progress.py
+db3baf06e0c42ef24ac9a86cd928ea14b403c03fcfd5d855caa3fa47938f83a0  start/scripts/progress.py
 bf4f69a0ffe49fa7993e4c77a14ae30b38f06678005bc82aaad1ea6ea1086bca  start/templates/campaign.md
 ba695f7d428faa29c5ff25bf12e890746e724e0a8683081883677324fa437689  start/templates/experiment-readme.md
 57bc38611a42b9d184e0cd47a0aec83b77e8d9d8fd21e6fa66816859cbc9b215  start/templates/journey-readme.md
