@@ -1,6 +1,56 @@
+[English](#english) | [中文](#中文)
+
+---
+
+## English
+
 # cpp-matmul-performance
 
 Matrix multiplication in C++: loop order, blocking and SIMD, measured on a laptop CPU.
+
+Learning memory access and locality through C++ matrix multiplication: 6 chapters from computing a single element by hand to SIMD, every step with correctness checks and timing data. Measurement environment: Windows / Intel Core Ultra 7 255HX / Release x64; the numbers represent this machine only. Reproduce: `bash results/tests/smoke.sh`. For the learning method see [AGENTS.md](AGENTS.md), for the current position see [STATE](start/STATE.md), and for the learning process see [journey/](journey/README.md).
+
+## Chapter Overview
+| Chapter | Topic | Time | Difficulty | Prerequisites | Outcome |
+|---|---|---|---|---|---|
+| [Chapter 1](01-baseline/) | Correctness and measurement | Recorded 3h | ★☆☆ | C++ basics | Checking and timing methods |
+| [Chapter 2](02-loop-order/) | Loop order and cache locality | Recorded 1h | ★★☆ | Chapter 1 | [Experiment 01](results/experiments/01-loop-order/) |
+| [Chapter 3](03-blocking/) | Blocking and compiler flags | Not recorded | ★★☆ | Chapter 2 | [Experiment 02](results/experiments/02-blocking/), [03](results/experiments/03-compiler-flags/) |
+| [Chapter 4](04-perf-diagnosis/) | Performance diagnosis and size sweep | Recorded 5h + planned 9.5h | ★★★ | Chapter 3 | Experiment 04 (produced in C0) |
+| [Chapter 5](05-simd/) | SIMD and vectorization | Planned 6h | ★★★ | Chapter 4 | Experiment 05 (produced in C0) |
+| [Chapter 6](06-summary/) | Summary and v1.0 | Planned 3h | ★★☆ | Chapters 4 and 5 | v1.0 Release |
+
+## Learning Progress
+<!-- progress:start -->
+```
+当前战役 C0 cpp-matmul 收尾 v1.0 · 截止 2026-12-06
+  阅读 ████░░░░░░░░░░░░░░░░  20%  1/4 项完成 · 已用 4h / 计划 5h
+  编程 ████████████████████ 100%  2/2 项完成 · 已用 3h / 计划 5h
+  动手 █████░░░░░░░░░░░░░░░  24%  2/5 项完成 · 已用 2.7h / 计划 8.5h
+当前阅读 无。C0-R03 SIMD Parallelism 已读完（2026-12-08）；本轮 SIMD 收尾计划里 R01、R02、R04 暂不读（主教材全程只用 Algorithmica）
+当前编程任务 无。C0 编程栏 P01、P02 均已通过（2026-12-08，CI 绿）
+当前动手任务 无。C0-H04 已完成（2026-12-08，结果在 `results/experiments/05-simd/`）；本轮 SIMD 收尾计划里 H02、H03、H05 暂不做
+最近学习 2026-12-08
+```
+<!-- progress:end -->
+
+## Learning Outcomes
+<!-- results:start -->
+| # | What I did | Conclusion | Directory |
+|---|---|---|---|
+| 01 | Loop order ijk vs ikj | `ikj` is 6.85–9.38x faster (n = 64–256, median) | [experiments/01-loop-order](results/experiments/01-loop-order/) |
+| 02 | Blocking b = 16 / 32 / 64 | At n = 128 and 256, blocking is 11–60% slower than `ikj`; at n = 64, b = 64 it is roughly tied | [experiments/02-blocking](results/experiments/02-blocking/) |
+| 03 | Compiler flags /O2 vs /Od | Under `/O2` blocking is still slower than `ikj`; under `/Od`, `ikj` at n = 256 goes from about 1.3 ms to 22.8–24.8 ms | [experiments/03-compiler-flags](results/experiments/03-compiler-flags/) |
+| 05 | SIMD: ikj `/O2`, `/O2 /arch:AVX2` and hand-written AVX2 (n = 512–2048) | Hand-written ÷ `/O2` measured 1.20x (512), 1.18x (1024), 1.12x (2048) — far below 8x, and slower at all three sizes than the compiler-auto-vectorized `ikj (/O2 /arch:AVX2)` | [experiments/05-simd](results/experiments/05-simd/) |
+<!-- results:end -->
+
+---
+
+## 中文
+
+# cpp-matmul-performance
+
+用 C++ 实现矩阵乘法：循环顺序、分块与 SIMD，在一台笔记本 CPU 上实测。
 
 用 C++ 矩阵乘法学习访存与局部性：6 章从手算一个元素走到 SIMD，每一步都有正确性校验和计时数据。测量环境 Windows / Intel Core Ultra 7 255HX / Release x64，数字只代表这台机器；复现：`bash results/tests/smoke.sh`。学习方式见 [AGENTS.md](AGENTS.md)，当前位置见 [STATE](start/STATE.md)，学习过程见 [journey/](journey/README.md)。
 
