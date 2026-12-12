@@ -10,7 +10,7 @@
 | `journey/` | 我是怎么学的？（时间线、日志、笔记） | 别人 |
 | `results/` | 我学成了什么？（代码、实验、结论） | 别人 |
 
-- 给别人看的部分**必须精简**：`README.md` ≤ 40 行，`journey/README.md` ≤ 30 行，`results/README.md` ≤ 30 行，每个实验的 `README.md` ≤ 30 行，日志每行 ≤ 120 字。
+- 给别人看的部分**必须精简**：`README.md` ≤ 100 行（双语口径），`journey/README.md` ≤ 30 行，`results/README.md` ≤ 30 行，每个实验的 `README.md` ≤ 30 行，日志每行 ≤ 120 字。
 - 原始材料（旧计划、对话、试错草稿）放 `journey/archive/`，不在任何 README 中展开。
 - 文件和目录名用英文短横线，按内容命名。中文写在内容里。
 

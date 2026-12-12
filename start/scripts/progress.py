@@ -25,7 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 BUDGETS = {  # 文件 → 行数上限（start/RULES.md §1）
-    "README.md": 40,
+    "README.md": 100,
     "journey/README.md": 30,
     "results/README.md": 30,
     "start/STATE.md": 30,
