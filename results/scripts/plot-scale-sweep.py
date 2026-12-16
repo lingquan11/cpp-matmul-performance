@@ -64,7 +64,7 @@ def main() -> None:
                      "samples": len(samples), "median_ms": f"{med:.3f}", "gops": f"{gops:.3f}"})
 
     with (out_dir / "medians.csv").open("w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
 
@@ -100,7 +100,7 @@ def main() -> None:
     ax.set_xticks(ns)
     ax.set_xticklabels([str(n) for n in ns])
     ax.set_xlabel("n")
-    ax.set_ylabel("GOPS（中位数）")
+    ax.set_ylabel("Median GOPS")
     ax.set_title(args.title)
     ax.grid(True, alpha=0.3)
     ax.legend()

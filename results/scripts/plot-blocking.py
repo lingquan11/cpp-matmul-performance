@@ -107,18 +107,18 @@ def draw(groups, rows, output):
             ax.set_xticks([0, 0.25, 0.5, 0.75, 1])
             ax.grid(axis="x", color="#dddddd", linewidth=0.6)
             ax.spines[["top", "right"]].set_visible(False)
-        fig.suptitle("Does blocking beat ikj? Not at n = 128 or 256 in this run.",
+        fig.suptitle("Matrix blocking vs. ikj: no speedup at n = 128 or 256 in this run",
                      fontsize=14, x=0.52, y=0.97)
         fig.text(0.52, 0.86,
                  "Archived CPU measurements, 2026-10-27 | 75 records | 5 timed samples per configuration",
                  ha="center", fontsize=10)
         fig.text(0.52, 0.17,
-                 "Speed relative to ikj = median(ikj time) / algorithm time; larger is faster",
+                 "Speed relative to ikj = median(ikj time) / algorithm time; higher is faster",
                  ha="center", fontsize=11)
         fig.text(0.12, 0.08,
-                 "Dots: all samples; line: min-max; black tick + label: ratio of medians. Ranges are not confidence intervals.\n"
-                 "Each panel uses its own ikj median. At n=64 the ranges overlap. Clearing C is included in timing.\n"
-                 "Archived executable/source match and exact compiler flags remain unverified; this is not NPU performance.",
+                 "Dots: all 5 samples; bar: min-max; black tick + label: ratio of medians. Ranges are not confidence intervals.\n"
+                 "Each panel normalizes to its own ikj median. At n = 64, sample ranges overlap. Timing includes clearing C.\n"
+                 "Original binary/source match and exact compiler flags are unverified; no hardware cache counters were collected.",
                  va="center", fontsize=9)
         fig.savefig(output / "speedup.svg", facecolor="white",
                     metadata={"Date": None, "Creator": "results/scripts/plot-blocking.py"})
@@ -167,14 +167,14 @@ def main():
         "range_definition": "observed min-max of the normalized samples; not a confidence interval",
         "measurements": "historical user CSV dated 2026-10-27; no new benchmark executed",
         "limitations": [
-            "Original executed source is not available verbatim; reconstructed src is GPT-integrated.",
-            "Exact original toolset and compiler flags are not recorded.",
-            "Current integrated src uses fixed stride 256 and int arrays without explicit parallelism; this does not prove original binary configuration.",
-            "No hardware cache counter or real NPU measurement is present.",
+            "Original executed source is not available verbatim; results/src/blocking.cpp is a GPT-integrated reconstruction.",
+            "Exact original toolset and compiler flags were not recorded.",
+            "Current integrated source uses fixed stride 256 and int arrays without explicit parallelism; this does not prove the original binary configuration.",
+            "No hardware cache counters were collected.",
         ],
     }
     (args.output_dir / "data" / "figure-provenance.json").write_text(
-        json.dumps(provenance, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        json.dumps(provenance, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print("PASS: 75 records, 15 groups, five samples each; no rows excluded.")
     print(f"Wrote summary CSV, SVG and provenance to {args.output_dir}")
 

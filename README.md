@@ -8,31 +8,31 @@
 
 # cpp-matmul-performance
 
-Matrix multiplication in C++: loop order, blocking and SIMD, measured on a laptop CPU.
+Matrix multiplication in C++: loop order, blocking, and SIMD, measured on a laptop CPU.
 
-Learning memory access and locality through C++ matrix multiplication: 6 chapters from computing a single element by hand to SIMD, every step with correctness checks and timing data. Measurement environment: Windows / Intel Core Ultra 7 255HX / Release x64; the numbers represent this machine only. Reproduce: `bash results/tests/smoke.sh`. For the learning method see [AGENTS.md](AGENTS.md), for the current position see [STATE](start/STATE.md), and for the learning process see [journey/](journey/README.md).
+Studying memory access and cache locality through C++ matrix multiplication across 6 chapters, from working out a single element by hand to AVX2 SIMD, with correctness checks and raw timings at every step. Test machine: Windows / Intel Core Ultra 7 255HX / MSVC Release x64 (timings apply to this machine only). Run correctness checks: `bash results/tests/smoke.sh`. See [AGENTS.md](AGENTS.md) for the study workflow, [STATE](start/STATE.md) for current status, and [journey/](journey/README.md) for study logs and notes (in Chinese).
 
 ## Chapter Overview
 | Chapter | Topic | Time | Difficulty | Prerequisites | Outcome |
 |---|---|---|---|---|---|
-| [Chapter 1](01-baseline/) | Correctness and measurement | Recorded 3h | ★☆☆ | C++ basics | Checking and timing methods |
-| [Chapter 2](02-loop-order/) | Loop order and cache locality | Recorded 1h | ★★☆ | Chapter 1 | [Experiment 01](results/experiments/01-loop-order/) |
-| [Chapter 3](03-blocking/) | Blocking and compiler flags | Not recorded | ★★☆ | Chapter 2 | [Experiment 02](results/experiments/02-blocking/), [03](results/experiments/03-compiler-flags/) |
-| [Chapter 4](04-perf-diagnosis/) | Performance diagnosis and size sweep | Recorded 5h + planned 9.5h | ★★★ | Chapter 3 | Experiment 04 (produced in C0) |
-| [Chapter 5](05-simd/) | SIMD and vectorization | Planned 6h | ★★★ | Chapter 4 | Experiment 05 (produced in C0) |
-| [Chapter 6](06-summary/) | Summary and v1.0 | Planned 3h | ★★☆ | Chapters 4 and 5 | v1.0 Release |
+| [Chapter 1](01-baseline/) | Correctness and measurement | 3h logged | ★☆☆ | C++ basics | Correctness checks and timing setup |
+| [Chapter 2](02-loop-order/) | Loop order and cache locality | 1h logged | ★★☆ | Chapter 1 | [Experiment 01](results/experiments/01-loop-order/) |
+| [Chapter 3](03-blocking/) | Blocking and compiler flags | Not logged | ★★☆ | Chapter 2 | [Experiment 02](results/experiments/02-blocking/), [03](results/experiments/03-compiler-flags/) |
+| [Chapter 4](04-perf-diagnosis/) | Performance diagnosis and size sweep | 5h logged + 9.5h planned | ★★★ | Chapter 3 | [Experiment 04](results/experiments/04-scale-sweep/) (Campaign C0) |
+| [Chapter 5](05-simd/) | SIMD and vectorization | 6h planned | ★★★ | Chapter 4 | [Experiment 05](results/experiments/05-simd/) (Campaign C0) |
+| [Chapter 6](06-summary/) | Summary and v1.0 | 3h planned | ★★☆ | Chapters 4 and 5 | v1.0 Release |
 
 ## Learning Progress
 <!-- progress:start -->
 ```
-Current Campaign C0 cpp-matmul wrap-up v1.0 · deadline 2026-12-06
-  Reading ████░░░░░░░░░░░░░░░░  20%  1/4 items done · used 4h / planned 5h
-  Coding ████████████████████ 100%  2/2 items done · used 3h / planned 5h
-  Hands-on █████░░░░░░░░░░░░░░░  24%  2/5 items done · used 2.7h / planned 8.5h
-Current Reading None. C0-R03 SIMD Parallelism finished (2026-12-08); in this SIMD wrap-up round, R01, R02 and R04 are skipped (Algorithmica is the main textbook throughout).
-Current Coding Task None. Both C0 coding tasks P01 and P02 passed (2026-12-08, CI green).
-Current Hands-on Task None. C0-H04 completed (2026-12-08, results in `results/experiments/05-simd/`); in this SIMD wrap-up round, H02, H03 and H05 are skipped.
-Last Studied 2026-12-08
+Current Campaign: C0 cpp-matmul wrap-up v1.0 · deadline 2026-12-06
+  Reading  ████░░░░░░░░░░░░░░░░  20%  1/4 items done · 4h logged / 5h planned
+  Coding   ████████████████████ 100%  2/2 items done · 3h logged / 5h planned
+  Hands-on █████░░░░░░░░░░░░░░░  24%  2/5 items done · 2.7h logged / 8.5h planned
+Current Reading: None — C0-R03 (SIMD Parallelism) finished 2026-12-08; R01, R02, and R04 skipped in this wrap-up round (Algorithmica is the sole textbook).
+Current Coding Task: None — both C0 coding tasks (P01, P02) passed on 2026-12-08 (CI green).
+Current Hands-on Task: None — C0-H04 completed 2026-12-08 (see `results/experiments/05-simd/`); H02, H03, and H05 skipped in this wrap-up round.
+Last Studied: 2026-12-08
 ```
 <!-- progress:end -->
 
@@ -40,14 +40,14 @@ Last Studied 2026-12-08
 
 ![Loop order: ikj vs ijk](results/experiments/01-loop-order/speedup-overview.svg)
 
-*Loop order alone — median of 5 runs per configuration (data: [loop-order.csv](results/experiments/01-loop-order/data/loop-order.csv)).*
+*Changing loop order alone: median of 5 runs per configuration (data: [loop-order.csv](results/experiments/01-loop-order/data/loop-order.csv)).*
 <!-- results:start -->
-| # | What I did | Conclusion | Directory |
+| # | What I tested | Finding | Directory |
 |---|---|---|---|
-| 01 | Loop order ijk vs ikj | `ikj` is 6.85–9.38x faster (n = 64–256, median) | [experiments/01-loop-order](results/experiments/01-loop-order/) |
-| 02 | Blocking b = 16 / 32 / 64 | At n = 128 and 256, blocking is 11–60% slower than `ikj`; at n = 64, b = 64 it is roughly tied | [experiments/02-blocking](results/experiments/02-blocking/) |
-| 03 | Compiler flags /O2 vs /Od | Under `/O2` blocking is still slower than `ikj`; under `/Od`, `ikj` at n = 256 goes from about 1.3 ms to 22.8–24.8 ms | [experiments/03-compiler-flags](results/experiments/03-compiler-flags/) |
-| 05 | SIMD: ikj `/O2`, `/O2 /arch:AVX2` and hand-written AVX2 (n = 512–2048) | Hand-written ÷ `/O2` measured 1.20x (512), 1.18x (1024), 1.12x (2048) — far below 8x, and slower at all three sizes than the compiler-auto-vectorized `ikj (/O2 /arch:AVX2)` | [experiments/05-simd](results/experiments/05-simd/) |
+| 01 | Loop order `ijk` vs `ikj` | `ikj` is 6.85–9.38× faster (n = 64–256, median) | [experiments/01-loop-order](results/experiments/01-loop-order/) |
+| 02 | Blocking b = 16 / 32 / 64 | At n = 128 and 256, blocking is 11–60% slower than `ikj`; at n = 64, b = 64, it roughly ties `ikj` | [experiments/02-blocking](results/experiments/02-blocking/) |
+| 03 | Compiler flags `/O2` vs `/Od` | Under `/O2`, blocking remains slower than `ikj`; under `/Od`, `ikj` at n = 256 slows from ~1.3 ms to 22.8–24.8 ms | [experiments/03-compiler-flags](results/experiments/03-compiler-flags/) |
+| 05 | SIMD: `ikj` `/O2`, `/O2 /arch:AVX2`, and hand-written AVX2 (n = 512–2048) | Hand-written AVX2 reaches 1.20× (512), 1.18× (1024), and 1.12× (2048) vs. `ikj` `/O2`: well below 8×, and slower at all three sizes than compiler-vectorized `ikj (/O2 /arch:AVX2)` | [experiments/05-simd](results/experiments/05-simd/) |
 <!-- results:end -->
 
 ---

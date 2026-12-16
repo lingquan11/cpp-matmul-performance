@@ -361,7 +361,7 @@ L -2 0
      </g>
     </g>
     <g id="text_8">
-     <text style="fill: #333333; font: 9px 'DejaVu Sans'; text-anchor: middle" x="17.638594" y="124.240078" transform="rotate(-90 17.638594 124.240078)">median time per multiply (ms, log scale)</text>
+     <text style="fill: #333333; font: 9px 'DejaVu Sans'; text-anchor: middle" x="17.638594" y="124.240078" transform="rotate(-90 17.638594 124.240078)">Median time per multiply (ms, log scale)</text>
     </g>
    </g>
    <g id="patch_3">

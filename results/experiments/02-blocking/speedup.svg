@@ -9,7 +9,7 @@
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
-      <dc:title>scripts/summarize_day07.py</dc:title>
+      <dc:title>results/scripts/plot-blocking.py</dc:title>
      </cc:Agent>
     </dc:creator>
    </cc:Work>
@@ -882,18 +882,18 @@ L 838.08 252.288
    </g>
   </g>
   <g id="text_39">
-   <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle" x="449.28" y="21.005812" transform="rotate(-0 449.28 21.005812)">Does blocking beat ikj? Not at n = 128 or 256 in this run.</text>
+   <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle" x="449.28" y="21.005812" transform="rotate(-0 449.28 21.005812)">Matrix blocking vs. ikj: no speedup at n = 128 or 256 in this run</text>
   </g>
   <g id="text_40">
    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="449.28" y="48.384" transform="rotate(-0 449.28 48.384)">Archived CPU measurements, 2026-10-27 | 75 records | 5 timed samples per configuration</text>
   </g>
   <g id="text_41">
-   <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle" x="449.28" y="286.848" transform="rotate(-0 449.28 286.848)">Speed relative to ikj = median(ikj time) / algorithm time; larger is faster</text>
+   <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle" x="449.28" y="286.848" transform="rotate(-0 449.28 286.848)">Speed relative to ikj = median(ikj time) / algorithm time; higher is faster</text>
   </g>
   <g id="text_42">
-   <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(103.68 310.357406)">Dots: all samples; line: min-max; black tick + label: ratio of medians. Ranges are not confidence intervals.</text>
-   <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(103.68 320.435437)">Each panel uses its own ikj median. At n=64 the ranges overlap. Clearing C is included in timing.</text>
-   <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(103.68 330.513469)">Archived executable/source match and exact compiler flags remain unverified; this is not NPU performance.</text>
+   <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(103.68 310.357406)">Dots: all 5 samples; bar: min-max; black tick + label: ratio of medians. Ranges are not confidence intervals.</text>
+   <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(103.68 320.435437)">Each panel normalizes to its own ikj median. At n = 64, sample ranges overlap. Timing includes clearing C.</text>
+   <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(103.68 330.513469)">Original binary/source match and exact compiler flags are unverified; no hardware cache counters were collected.</text>
   </g>
  </g>
  <defs>
